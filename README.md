@@ -109,6 +109,41 @@ src/
 - **Port**: Development server runs on port `3050` (configured in `package.json`)
 - **Export**: Static site generation to `dist/` folder
 
+## Deploy to GitHub Pages
+
+This project is configured for automatic deployment to GitHub Pages via GitHub Actions.
+
+### Setup Steps
+
+1. **Create a GitHub repository** (e.g., `north-indian-chart-style`)
+
+2. **Push this code to the `main` branch**:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/north-indian-chart-style.git
+git push -u origin main
+```
+
+3. **Enable GitHub Pages** in your repository settings:
+   - Go to **Settings** → **Pages**
+   - Under **Build and deployment**, select **Source**: `GitHub Actions`
+
+4. **Done!** The workflow will automatically build and deploy on every push to `main`.
+   - Your site will be live at: `https://YOUR_USERNAME.github.io/north-indian-chart-style/`
+
+### Important Note
+
+If your repository name is different from `north-indian-chart-style`, update the `basePath` and `assetPrefix` in `next.config.js`:
+
+```js
+basePath: '/YOUR_REPO_NAME',
+assetPrefix: '/YOUR_REPO_NAME',
+```
+
 ## License
 
 MIT
