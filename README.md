@@ -133,7 +133,7 @@ git push -u origin main
    - Under **Build and deployment**, select **Source**: `GitHub Actions`
 
 4. **Done!** The workflow will automatically build and deploy on every push to `main`.
-   - Your site will be live at: `https://YOUR_USERNAME.github.io/north-indian-chart-style/`
+   - Your site will be live at: `https://YOUR_USERNAME.github.io/north-indian-chart/`
 
 ### Important Note
 

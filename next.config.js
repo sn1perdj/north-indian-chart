@@ -2,8 +2,8 @@
 const nextConfig = {
   output: 'export',
   distDir: 'dist',
-  basePath: process.env.NODE_ENV === 'production' ? '/north-indian-chart-style' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/north-indian-chart-style' : '',
+  basePath: '/north-indian-chart',
+  assetPrefix: '/north-indian-chart',
   images: {
     unoptimized: true,
   },
