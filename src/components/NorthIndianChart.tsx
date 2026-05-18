@@ -2,12 +2,15 @@
 
 import React from 'react';
 import { PLANETS } from '@/lib/data';
-import { HoroscopeData } from '@/lib/types';
+import { PlanetPlacement } from '@/lib/types';
 import { getSignNumberByHouse, getPlanetsByHouse } from '@/lib/utils';
 
 interface NorthIndianChartProps {
-  data: HoroscopeData;
   chartTitle: string;
+  ascendant: string;
+  placements: PlanetPlacement;
+  activeHouse?: number | null;
+  onHouseClick?: (house: number) => void;
 }
 
 const HOUSE_POLYGONS: Record<number, string> = {
@@ -40,28 +43,20 @@ const HOUSE_CENTROIDS: Record<number, { x: number; y: number }> = {
   12: { x: 300, y: 33.3 },
 };
 
-export default function NorthIndianChart({ data, chartTitle }: NorthIndianChartProps) {
-  const isNavamsha = chartTitle.toLowerCase().includes('navamsha');
-
-  let placements: Record<string, string>;
-  let ascendant: string;
-
-  if (data.numberOfCharts === 1) {
-    placements = data.singleChartType === 'navamsha' 
-      ? data.navamshaPlacements! 
-      : data.rashiPlacements;
-    ascendant = data.rashiAscendant;
-  } else {
-    placements = isNavamsha ? data.navamshaPlacements! : data.rashiPlacements;
-    ascendant = isNavamsha ? data.navamshaAscendant! : data.rashiAscendant;
-  }
-
+export default function NorthIndianChart({
+  chartTitle,
+  ascendant,
+  placements,
+  activeHouse,
+  onHouseClick,
+}: NorthIndianChartProps) {
   const signNumbersByHouse = getSignNumberByHouse(ascendant);
   const planetsByHouse = getPlanetsByHouse(placements, ascendant);
+  const isInteractive = Boolean(onHouseClick);
 
   return (
-    <div className="flex flex-col items-center w-full max-w-md mx-auto">
-      <h3 className="text-xl font-serif font-bold mb-4 text-amber-600 dark:text-amber-400">
+    <div className="flex flex-col items-center w-full max-w-[min(100%,30rem)] mx-auto">
+      <h3 className="text-lg sm:text-xl font-serif font-bold mb-3 sm:mb-4 text-amber-600 dark:text-amber-400">
         {chartTitle}
       </h3>
       <div className="relative w-full aspect-square bg-white dark:bg-slate-900 border-2 border-amber-700 dark:border-amber-600 rounded-sm shadow-lg">
@@ -70,10 +65,13 @@ export default function NorthIndianChart({ data, chartTitle }: NorthIndianChartP
             <polygon
               key={houseNum}
               points={points}
-              fill="none"
+              fill={Number(houseNum) === activeHouse ? '#fef3c7' : 'transparent'}
               stroke="#b45309"
               strokeWidth="1.5"
-              className="dark:stroke-amber-600"
+              className={`dark:stroke-amber-600 transition-colors ${
+                isInteractive ? 'cursor-pointer hover:fill-amber-50 dark:hover:fill-amber-950/40' : ''
+              }`}
+              onClick={() => onHouseClick?.(Number(houseNum))}
             />
           ))}
 
@@ -92,7 +90,7 @@ export default function NorthIndianChart({ data, chartTitle }: NorthIndianChartP
                   y={centroid.y + signYOffset}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  className={`font-bold fill-amber-800 dark:fill-amber-300 ${
+                  className={`font-bold fill-amber-800 dark:fill-amber-300 pointer-events-none ${
                     houseNum % 3 === 1 ? 'text-[16px]' : 'text-[12px]'
                   }`}
                 >
@@ -105,9 +103,21 @@ export default function NorthIndianChart({ data, chartTitle }: NorthIndianChartP
                     y={30}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    className="text-[10px] font-bold fill-amber-600 dark:fill-amber-400 uppercase tracking-widest"
+                    className="text-[10px] font-bold fill-amber-600 dark:fill-amber-400 uppercase tracking-widest pointer-events-none"
                   >
                     Asc
+                  </text>
+                )}
+
+                {onHouseClick && (
+                  <text
+                    x={centroid.x}
+                    y={centroid.y + 32}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    className="text-[9px] font-medium fill-slate-500 dark:fill-slate-400 pointer-events-none"
+                  >
+                    H{houseNum}
                   </text>
                 )}
 
@@ -120,7 +130,7 @@ export default function NorthIndianChart({ data, chartTitle }: NorthIndianChartP
                       y={centroid.y + 10 + (idx * 14) - (planetStackHeight / 2) + 7}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      className="text-[17px] font-semibold fill-slate-800 dark:fill-slate-200"
+                      className="text-[17px] font-semibold fill-slate-800 dark:fill-slate-200 pointer-events-none"
                     >
                       {planet?.abbreviation}
                     </text>

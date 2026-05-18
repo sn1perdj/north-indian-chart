@@ -11,15 +11,16 @@ export type Planet = {
   abbreviation: string;
 };
 
-export type SingleChartType = 'rashi' | 'navamsha';
+export type ChartFlow = 'single' | 'dual';
 
 export type PlanetPlacement = Record<string, string>;
 
-export type HoroscopeData = {
-  numberOfCharts: number;
-  rashiAscendant: string;
-  navamshaAscendant?: string;
-  singleChartType?: SingleChartType;
-  rashiPlacements: PlanetPlacement;
-  navamshaPlacements?: PlanetPlacement;
+export type ChartKind = 'rashi' | 'divisional';
+
+export type ChartEntry = {
+  kind: ChartKind;
+  title: string;
+  ascendant: string | null;
+  placements: PlanetPlacement;
+  notes: string;
 };
